@@ -1,0 +1,41 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "turismo-nordeste"
+version = "1.0.0"
+description = "Dashboard de análise de desempenho do setor de turismo do Nordeste brasileiro"
+authors = [
+    {name = "Elias David", email = ""},
+]
+dependencies = [
+    "streamlit>=1.32.0",
+    "pandas>=2.0.0",
+    "plotly>=5.18.0",
+    "openpyxl>=3.1.0",
+    "statsmodels>=0.14.0",
+    "scipy>=1.11.0",
+    "reportlab>=4.4.10",
+]
+requires-python = ">=3.11"
+
+[tool.hatch.build.targets.wheel]
+packages = ["app"]
+
+[tool.uv]
+dev-dependencies = [
+    "pytest>=7.4.3",
+    "ruff>=0.3.0",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP"]
+ignore = ["E501"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
